@@ -408,6 +408,12 @@
       }
       unavailable = (data || []).filter(item => item.start_date && item.end_date);
       renderCalendar();
+    }).catch(error => {
+      console.error("Tour availability request failed:", error);
+      tourCalendar.innerHTML = '<p class="faq-load-message">Availability could not be checked. Please contact our team before selecting dates.</p>';
+      if (dateForm) dateForm.dataset.dateRangeValid = "false";
+      if (submitButton) submitButton.disabled = true;
+      updateCustomLink();
     });
   }
   const year=document.querySelector("[data-current-year]");if(year)year.textContent=String(new Date().getFullYear());
