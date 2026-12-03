@@ -158,14 +158,14 @@ $$;
 grant execute on function public.get_unavailable_tour_date_ranges() to anon, authenticated;
 
 create or replace function public.validate_tour_booking_date_range()
-returns trigger language plpgsql security definer set search_path = public
+returns trigger language plpgsql security definer set search_path = pg_catalog, public
 as $$
 begin
   if new.start_date is null or new.end_date is null or new.end_date < new.start_date then
     raise exception 'Please select a valid start and end date.';
   end if;
-  if new.start_date < current_date or new.end_date > current_date + 29 then
-    raise exception 'Please choose dates within the next 30 days.';
+  if new.start_date < current_date or new.end_date > date '2028-12-31' then
+    raise exception 'Please choose dates from today through 31 December 2028.';
   end if;
   perform pg_advisory_xact_lock(hashtext('borneo-wild-capture-date-range-booking'));
   if exists (
@@ -204,7 +204,7 @@ as $$
 $$;
 
 create or replace function public.validate_tour_booking_date_range()
-returns trigger language plpgsql security definer set search_path = public
+returns trigger language plpgsql security definer set search_path = pg_catalog, public
 as $$
 begin
   if new.status = 'cancelled' then
@@ -213,8 +213,8 @@ begin
   if new.start_date is null or new.end_date is null or new.end_date < new.start_date then
     raise exception 'Please select a valid start and end date.';
   end if;
-  if new.start_date < current_date or new.end_date > current_date + 29 then
-    raise exception 'Please choose dates within the next 30 days.';
+  if new.start_date < current_date or new.end_date > date '2028-12-31' then
+    raise exception 'Please choose dates from today through 31 December 2028.';
   end if;
   perform pg_advisory_xact_lock(hashtext('borneo-wild-capture-date-range-booking'));
   if exists (
