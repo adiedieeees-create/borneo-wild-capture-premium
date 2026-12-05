@@ -7,6 +7,7 @@
   grid-template-columns: 48px minmax(0, 1fr);
   align-items: center;
   gap: 14px;
+  min-width: 0;
 }
 .promise-symbol {
   position: relative;
@@ -57,6 +58,7 @@
   display: flex;
   flex-direction: column;
   min-width: 0;
+  line-height: 1;
 }
 .promise-copy > span {
   color: #68766e;
@@ -64,29 +66,57 @@
   line-height: 1.3;
   letter-spacing: 0.12em;
   text-transform: uppercase;
+  white-space: nowrap;
 }
 .promise-copy strong {
-  margin-top: 3px;
-  font-size: 13px;
-  line-height: 1.35;
+  display: block;
+  max-width: 230px;
+  margin-top: 4px;
+  font-size: 14px;
+  line-height: 1.32;
+  text-wrap: balance;
+}
+@media (max-width: 980px) {
+  .promise-item {
+    grid-template-columns: 42px minmax(0, 1fr);
+    gap: 11px;
+  }
+  .promise-symbol {
+    width: 42px;
+    height: 42px;
+  }
+  .promise-symbol svg {
+    width: 26px;
+    height: 26px;
+  }
 }
 @media (max-width: 760px) {
   .promise-item {
-    grid-template-columns: 38px minmax(0, 1fr);
-    gap: 10px;
+    grid-template-columns: 34px minmax(0, 1fr);
+    gap: 9px;
+    align-content: center;
   }
   .promise-symbol {
-    width: 38px;
-    height: 38px;
+    width: 34px;
+    height: 34px;
+  }
+  .promise-symbol::after {
+    inset: 4px;
   }
   .promise-symbol svg {
-    width: 24px;
-    height: 24px;
+    width: 21px;
+    height: 21px;
+  }
+  .promise-copy {
+    justify-content: center;
   }
   .promise-copy > span {
     font-size: 8px;
   }
   .promise-copy strong {
-    font-size: 11px;
+    max-width: 100%;
+    margin-top: 2px;
+    font-size: 10.5px;
+    line-height: 1.25;
   }
 }
